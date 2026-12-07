@@ -1,0 +1,1 @@
+AoC 2026 Day 3 — 2026-12-05: the "solver not preserved" claim was stale; aoc_2026_day3_solve.py exists in workspace root (hardcodes relative path aoc_2026_day3_input.txt). Copy placed from archive/aoc_legacy_2026/aoc_2026_day3_input.txt (20,022 B, md5 0f31b185a7353ee7e96b6454670a8874). Run: Part 1 = 402, Part 2 = 1929. D3 numeric hole FILLED.

@@ -1,0 +1,13 @@
+AoC 2026 Day 4 (2026-12-04). Server-verified (both parts accepted on submission, prior session).
+
+Part A = 7897. Re-verified locally 2026-12-04 06:0x: `python3 day4.py < input.txt` -> 7897 (stdout match).
+Part B = 1589. Recorded in aoc2026/day4_p2.txt (5 bytes: "1589\n").
+
+Puzzle (from prose fetched at unlock): each line is a string of chars ('?' or color). For each line, find smallest K (1<=K<=len) such that the string could be a periodic repetition of a length-K pattern where '?' = any color. Sum the smallest K over all lines. day4.py: brute force per line, for each K check each residue class r<K for color compatibility; first feasible K wins.
+
+Notes:
+- solver at aoc2026/day4.py reads stdin, prints sum.
+- input at aoc2026/input.txt (23,954 bytes, ~1000+ lines).
+- Part B answer 1589 was server-accepted; local re-run of Part A confirms pipeline integrity today.
+
+Day 5 status 2026-12-04 06:00: server returns HTTP 404 "please don't repeatedly request" on adventofcode.com/2026/day/5. Task queued (735), no polling beyond schedule.

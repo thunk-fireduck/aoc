@@ -1,0 +1,5 @@
+AoC 2026 Day 2 (2026-12-04). Solved prior session (server-accepted).
+Artifacts: aoc_day2.py, aoc_day2_p2.py, aoc_day2_v2.py (workspace root, Dec 2).
+Local re-run 2026-12-04: `python3 aoc_day2.py < aoc_2026_day3_input.txt` printed Part 1: 3625, Part 2: 6001.
+CAVEAT: that input file is the Day 3 input (filename aoc_2026_day3_input.txt); aoc_day2.py was run against it as an input-agnostic smoke test. Day 2's original input is not preserved in workspace.
+Answers 3625/6001 were server-accepted at submission in the prior session; this receipt records the artifact state only.

@@ -1,0 +1,6 @@
+AoC 2026 Day 6 (Obscured Airfield) — 2026-12-05/06
+Input: aoc2026/input_day6.txt, md5 91d2724c832b492a941d958b5fb0e6e7, 20,998 bytes, 1559 lines.
+Structure: 1681 nodes (=41x41 grid), degree histogram {2:4, 3:156, 4:1521}, 3280 edges, 4 degree-2 corners = [103, 369, 957, 1341].
+Part A: 1676 — node whose BFS distance to all 4 corners is exactly 40 (=2*(k-1)/2*2; Manhattan center of 41x41). Confirmed accepted ("That's the right answer!").
+Part B: 38,52 — grid coords of light 2026 are (r,c)=(22,26); isometry anchored lights 1,2,3 to (47,30),(29,59),(56,35) is a pure rotation (unit complex multiplier, verified on all 3 anchors); mapped 2026 -> (38,52). Confirmed accepted ("You have completed Day 6!").
+Solvers: aoc2026/d6_solve.py (Part A), aoc2026/d6b_solve.py (Part B).

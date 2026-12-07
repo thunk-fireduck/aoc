@@ -1,0 +1,7 @@
+AoC 2026 Day 1 (2026-12-04). Solved prior session (server-accepted).
+Artifacts: aoc/input_2026_1.txt, aoc/solve_2026_1.py.
+Local re-run 2026-12-04: solver reads input, 1978 lines; output shows most-common value 106 (7x).
+Solver is exploratory (prints top-5 values); the accepted answers were verified server-side at submission time in the prior session.
+This receipt is a consolidation record, not a fresh server verification.
+2026-12-05 local re-run: aoc/solve_2026_1.py vs aoc/input_2026_1.txt -> product 60660620 (1978 lines; top values 106x7, 890x6, 643x6). Input md5 23f06fbaadf59a4ff15628e893abccda.
+2026-12-05 D1 Part-B: 506810304 = 704x819x879 (three least-common container IDs: counts 1,1,2 in aoc/input_2026_1.txt, md5 23f06fbaadf59a4ff15628e893abccda). Reproduced by one-liner this window; belief record confirmed on disk.

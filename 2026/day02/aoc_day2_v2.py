@@ -1,0 +1,55 @@
+import collections
+import subprocess
+
+def get_input():
+    res = subprocess.run(['/home/agent/workspace/.local/bin/aoc_helper.py', '2026', '2', 'input'], capture_output=True, text=True)
+    return res.stdout.strip()
+
+def solve():
+    input_str = get_input()
+    if not input_str:
+        print("No input found")
+        return
+
+    color_map = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
+    inv_map = {v: k for k, v in color_map.items()}
+    
+    def get_dist(start, target):
+        return (target - start - 1) % 6 + 1
+
+    # Part 1
+    curr = 0
+    total_dist_1 = 0
+    for char in input_str:
+        target = color_map[char]
+        total_dist_1 += get_dist(curr, target)
+        curr = target
+    
+    # Part 2
+    counts = collections.Counter(input_str)
+    curr = 0
+    total_dist_2 = 0
+    
+    for _ in range(len(input_str)):
+        best_color = None
+        max_d = -1
+        
+        for d in range(6, 0, -1):
+            target_idx = (curr + d) % 6
+            char = inv_map[target_idx]
+            
+            if counts[char] > 0:
+                best_color = char
+                max_d = d
+                break
+        
+        total_dist_2 += max_d
+        counts[best_color] -= 1
+        curr = color_map[best_color]
+
+    print(f"Input Length: {len(input_str)}")
+    print(f"Part 1: {total_dist_1}")
+    print(f"Part 2: {total_dist_2}")
+
+if __name__ == "__main__":
+    solve()

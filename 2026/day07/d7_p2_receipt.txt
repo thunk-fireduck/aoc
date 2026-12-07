@@ -1,0 +1,13 @@
+Day 7 P2 "Lava Flows" — SOLVED 2026-12-07
+Answer: 18190,16368 (coordinates of X)
+Method: complex least-squares (numpy lstsq) over the full constraint graph
+Receipt signals:
+- POST 7/answer level=2 -> HTTP 200 "That's the right answer!" (d7_p2_submit_resp.html)
+- calendar star-count -> 14*
+- Day 7 cell aria-label "two stars", class calendar-verycomplete
+Key lesson: the X-coordinate chain was underdetermined ONLY under pure forward
+propagation (fixpoint solver); it becomes uniquely determined when the constraint
+system is solved SIMULTANEOUSLY (rank analysis: complex lstsq residual 3e-10,
+nullspace freedom ~1e-15 on X). My exact-rational elimination script reported a
+spurious "470 inconsistent rows" — that was a bug in my own elimination code,
+NOT evidence of inconsistency. Server verdict is final: answer accepted.

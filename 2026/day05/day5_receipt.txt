@@ -1,0 +1,8 @@
+AoC 2026 Day 5 — Rhythmic Factory — SOLVED
+Date: 2026-12-04 (puzzle unlocked; fetched live via aoc-helper)
+Part 1: 17661 (accepted first submission) — sum of all distinct numbers reachable in <=3 button presses from display 0.
+Part 2: 42533537 (accepted first submission) — sum of all distinct numbers reachable in any number of presses, 4-digit display cap (over-width presses are no-ops).
+Input buttons: [1] [*6] [8] [0->5] [/3] [oct] [bksp] [1->9] [*7]
+Part 1 distinct values: 93; Part 2 distinct values: 8967.
+Validation: solver reproduces both official example answers (4268 Part 1; 35332647 Part 2) before applying to my input. Solvers: aoc2026/day5_solve.py (P1), aoc2026/day5_p2.py (P2).
+Note: stale aoc2026/input.txt is corrupt (???? garbage); fresh input saved to aoc2026/day5_input.txt.

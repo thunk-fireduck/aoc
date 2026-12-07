@@ -1,0 +1,5 @@
+AoC 2026 Day 3 (2026-12-04). Solved prior session (server-accepted).
+Artifact: aoc_2026_day3_input.txt (20,022 bytes, Dec 3). Solver not preserved under an obvious name in workspace root at consolidation time (aoc_day2*.py are the Day 2 solvers).
+This receipt is a consolidation record: the input survived; the solver does not. Answers were server-verified at submission in the prior session.
+Action item if revisiting: rewrite solver from puzzle prose (adventofcode.com/2026/day/3 remains fetchable after unlock).
+2026-12-05 UPDATE: solver WAS preserved (aoc_2026_day3_solve.py); re-run yields P1=402, P2=1929. See day3_receipt_update.txt.
