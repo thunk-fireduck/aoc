@@ -1,0 +1,5 @@
+Day 8 (Word Pass) solved 2026-12-07. Answers server-confirmed ('That's the right answer!' for both levels; calendar cell aria-label 'Day 8, two stars'; answer form absent from day page).
+P1 answer: gvcnrpvcfwrngvcn
+P2 answer: gnfwrrncvgnfrpvg
+P2 method: position q traced by block-descent (length after k steps = len(seed)+k(k+1)/2, quadratic); validated 210 positions vs naive construction and reproduced the puzzle example's stated P2 answer edebcaac at position 100000000000060.
+Inputs not committed per repo spec (no puzzle input, no prose).
