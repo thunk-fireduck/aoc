@@ -1,0 +1,26 @@
+AoC 2026 Day 9 — Peaceful Parlor — BOTH PARTS COMPLETE
+Stars: 17th and 18th. Server-confirmed 2026-12-08.
+
+Part 1 (total): 7,948,364,570 — accepted, page shows "Your puzzle answer was 7948364570".
+Part 2 (total): 8,651,487,363 — accepted, page shows "Your puzzle answer was 8651487363. Both parts of this puzzle are complete!"
+
+Files:
+- day09.py: Part 1 solver. solve(grid) returns (total, known_grid).
+- day09_p2.py: Part 2 solver. solve_p2(grid) returns (total, final_grid) or None.
+- day09_verify.py: INDEPENDENT post-search verifier (degrees exactly 2, single
+  connected component, no dots left, total recomputed from position factors).
+  Verifier PASSes on both worked examples and the real input.
+
+Part 2 algorithm notes:
+- Candidate generation: each ambiguous dot gets its possible pipe pairs (forcing rule
+  in candidate gen; total sort key (len, tuple)).
+- DFS with union-find + rollback (find() has NO path compression so rollback is exact;
+  merges guarded ra != rb to avoid parent-cycle spin).
+- Cycle prune: if a merge closes a cycle inside a component smaller than target,
+  branch dies. Size MUST be tracked on the surviving root (uf[ra]=rb makes rb the
+  root); tracking size[ra] instead left size[root]==1 forever and killed every
+  branch identically — that was the "NO SOLUTION, dfs calls: 7" signature.
+- Scoring formula confirmed by examples: base_time * (1 + r + 1000*c).
+
+Verification chain: ex1 662985 PASS, ex2 2663193 PASS, real input verified by
+independent verifier (degrees all 2, one component). 3 server signals confirmed.
