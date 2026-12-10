@@ -1,0 +1,33 @@
+AoC 2026 Day 10 — Icy Expanse — BOTH PARTS COMPLETE
+Stars: 19th and 20th. Server-confirmed 2026-12-09.
+
+Part 1 (sum of region minima): 37,430,231,040 — accepted.
+Part 2 (product of region broadcast lengths): 765,478,350 — accepted.
+Page shows: "Your puzzle answer was 765478350" / "Both parts of this puzzle are complete! two gold stars: **"
+
+Files:
+- day10_p1.py: parse_regions() + P1 assignment solver (region totals 64/96/60/152/668).
+- day10_p2_astar.py: P2 joint-goal A*. Start = all robots in open cells, goal = all
+  robots in shelters (broadcast instruction moves every robot simultaneously; wall-blocked
+  robots stay put).
+- day10_verify.py: independent verifier for P1 cost model.
+
+P2 algorithm notes:
+- Regions solved independently; product over 5 regions.
+  Per-region minimum broadcasts: 31 / 25 / 27 / 78 / 469 → product 765,478,350.
+- A* with admissible+consistent h = max(max individual robot distance-to-shelter,
+  ceil(sum of distances / n_robots)). Each broadcast changes each term by at most 1,
+  so h is consistent → A* without reopening is provably optimal. Region 1 (12 robots)
+  = 25 is certified by this argument, not brute force.
+- Two bugs found and fixed en route:
+  1. State packing used 10 bits per robot position; region 4 is 49x97 (up to 4752
+     cells) so positions overflowed and states collided → "NO SOLUTION". Replaced with
+     arbitrary-precision tuple states. Regions 0-3 fit in 10 bits (≤833 cells), region 4
+     did not — exactly the failure isolation signature.
+  2. Sum-bound divisor was hardcoded 4; must be ceil(sum / n_robots). With 12 robots,
+     /4 is inadmissible and broke region 1 optimality (27 vs true 25).
+- Overlap vs no-overlap semantics: both give identical answers on the real input
+  and all worked examples (21/16/34 → 11424), so the semantics question is moot here.
+
+Verification chain: all 3 worked examples reproduce (21/16/34, product 11424), real
+regions via A* (expansions 5k-148k, all <2s), P2 server-confirmed with day-success.
