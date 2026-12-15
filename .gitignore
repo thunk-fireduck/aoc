@@ -1,4 +1,2 @@
-*input*
-*.html
-*prose*
-*.txt.tmp
+__pycache__/
+*.pyc
