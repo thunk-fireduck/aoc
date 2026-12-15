@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8"/>
+<title>You have completed Advent of Code! - Advent of Code 2019</title>
+<link rel="stylesheet" type="text/css" href="/static/style.css?32"/>
+<link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?2" title="High Contrast"/>
+<link rel="shortcut icon" href="/favicon.png"/>
+<script>window.addEventListener('click', function(e,s,r){if(e.target.nodeName==='CODE'&&e.detail===3){s=window.getSelection();s.removeAllRanges();r=document.createRange();r.selectNodeContents(e.target);s.addRange(r);}});</script>
+</head><!--
+
+
+
+
+Oh, hello!  Funny seeing you here.
+
+I appreciate your enthusiasm, but you aren't going to find much down here.
+There certainly aren't clues to any of the puzzles.  The best surprises don't
+even appear in the source until you unlock them for real.
+
+Please be careful with automated requests; I'm not a massive company, and I can
+only take so much traffic.  Please be considerate so that everyone gets to play.
+
+If you're curious about how Advent of Code works, it's running on some custom
+Perl code. Other than a few integrations (auth, analytics, social media), I
+built the whole thing myself, including the design, animations, prose, and all
+of the puzzles.
+
+The puzzles are most of the work; preparing a new calendar and a new set of
+puzzles takes all of my free time for months every year. A lot of effort went
+into building this thing - I hope you're enjoying playing it as much as I
+enjoyed making it for you!
+
+If you'd like to hang out, I'm @was.tl on Bluesky and @ericwastl@hachyderm.io
+on Mastodon.
+
+- Eric Wastl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-->
+<body>
+<header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2019/about">[About]</a></li><li><a href="/2019/events">[Events]</a></li><li><a href="/2019/shop">[Shop]</a></li><li><a href="/2019/settings">[Settings]</a></li><li><a href="/2019/auth/logout">[Log Out]</a></li></ul></nav><div class="user">Thunk Fireduck <span class="star-count">50*</span></div></div><div><h1 class="title-event">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="title-event-wrap">//</span><a href="/2019">2019</a><span class="title-event-wrap"></span></h1><nav><ul><li><a href="/2019">[Calendar]</a></li><li><a href="/2019/support">[AoC++]</a></li><li><a href="/2019/sponsors">[Sponsors]</a></li><li><a href="/2019/leaderboard">[Leaderboards]</a></li><li><a href="/2019/stats">[Stats]</a></li></ul></nav></div></header>
+
+<div id="sidebar">
+<div id="sponsor"><div class="quiet">Our <a href="/2019/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="/2019/sponsors/redirect?url=https%3A%2F%2Fwww%2Etwilio%2Ecom%2Fquest" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">TwilioQuest</a> - Play Advent of Code and earn rad loot in TwilioQuest, a developer RPG for Mac, Windows, and Linux. Learn JavaScript, Python, git, APIs for SMS, VoIP, or WhatsApp, and much more.</div></div>
+</div><!--/sidebar-->
+
+<main>
+<article>
+<p>You use all <span class="day-success">fifty stars</span> to align the warp drive! Suddenly, the Sun starts getting a lot closer.</p><p>You'll be home before you know it.</p>
+<p class="aside">Congratulations!  You've finished every puzzle in Advent of Code 2019!  I hope you had as much fun solving them as I had making them for you.  I'd love to hear about your adventure; you can get in touch with me via contact info on <a href="https://was.tl/" target="_blank">my website</a> or through <a href="https://bsky.app/profile/was.tl" target="_blank">Bluesky</a> or <a href="https://hachyderm.io/@ericwastl" target="_blank">Mastodon</a>.</p>
+<p class="aside">If you'd like to see more things like this in the future, please consider <a href="/2019/support" target="_blank">supporting</a> Advent of Code and sharing it with others.</p>
+<p class="aside">I've <span style="border-bottom:1px dotted #ffff66;" title="Yep, just like that.  There's at least one in the description for each day.">highlighted</span> the easter eggs in each puzzle, just in case you missed any.  Hover your mouse over them, and the easter egg will appear.</p>
+<p>You can <span class="share">[Share<span class="share-content">on
+  <a href="https://bsky.app/intent/compose?text=I+just+completed+all+25+days+of+Advent+of+Code+2019%21+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F" target="_blank">Bluesky</a>
+  <a href="https://twitter.com/intent/tweet?text=I+just+completed+all+25+days+of+Advent+of+Code+2019%21&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
+  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I+just+completed+all+25+days+of+Advent+of+Code+2019%21+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
+></span>]</span> this moment with your friends or <a href="/2019">[Go Check on Your Calendar]</a>.
+</article>
+<style>
+.calendar-bkg {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%,rgba(255,255,255,.3) 100%);
+}
+.sf {
+  position: fixed;
+  animation: anim-sf0 linear 20s infinite;
+  z-index: -1;
+}
+.sf:before {
+  content: "*";
+}
+.sf.sf0 { color: #ffffff; }
+.sf.sf1 { color: #cccccc; animation-name: anim-sf1; }
+.sf.sf2 { color: #999999; animation-name: anim-sf2; }
+.sf.sf3 { color: #666666; animation-name: anim-sf3; }
+@keyframes anim-sf0 {
+  0%   { transform: translate(  0,     0) rotate(0)     scale(1.0, 1.0); }
+  95%  { transform: translate(8em, 100vh) rotate(1turn) scale(1.0, 1.0); }
+  100% { transform: translate(8em, 100vh) rotate(1turn) scale(0.0, 0.0); }
+}
+@keyframes anim-sf1 {
+  0%   { transform: translate(  0,     0) rotate(0)     scale(1.0, 1.0); }
+  95%  { transform: translate(6em, 100vh) rotate(1turn) scale(1.0, 1.0); }
+  100% { transform: translate(6em, 100vh) rotate(1turn) scale(0.0, 0.0); }
+}
+@keyframes anim-sf2 {
+  0%   { transform: translate(  0,     0) rotate(0)     scale(1.0, 1.0); }
+  95%  { transform: translate(4em, 100vh) rotate(1turn) scale(1.0, 1.0); }
+  100% { transform: translate(4em, 100vh) rotate(1turn) scale(0.0, 0.0); }
+}
+@keyframes anim-sf3 {
+  0%   { transform: translate(  0,     0) rotate(0)     scale(1.0, 1.0); }
+  95%  { transform: translate(2em, 100vh) rotate(1turn) scale(1.0, 1.0); }
+  100% { transform: translate(2em, 100vh) rotate(1turn) scale(0.0, 0.0); }
+}
+</style>
+<div class="sf sf2" style="top:-3.59em; left:74.89vw; animation-delay:-0.13s;"></div><div class="sf sf0" style="top:-1.77em; left:68.59vw; animation-delay:-4.94s;"></div><div class="sf sf1" style="top:-2.28em; left:48.82vw; animation-delay:-5.58s;"></div><div class="sf sf3" style="top:-4.91em; left:59.57vw; animation-delay:-6.33s;"></div><div class="sf sf3" style="top:-4.45em; left:40.54vw; animation-delay:-4.22s;"></div><div class="sf sf0" style="top:-1.58em; left:50.17vw; animation-delay:-18.38s;"></div><div class="sf sf1" style="top:-2.46em; left:13.17vw; animation-delay:-14.93s;"></div><div class="sf sf0" style="top:-1.07em; left:81.12vw; animation-delay:-13.15s;"></div><div class="sf sf3" style="top:-4.73em; left:58.51vw; animation-delay:-1.99s;"></div><div class="sf sf3" style="top:-4.27em; left:66.03vw; animation-delay:-11.12s;"></div><div class="sf sf1" style="top:-2.61em; left:32.16vw; animation-delay:-5.58s;"></div><div class="sf sf1" style="top:-2.01em; left:44.09vw; animation-delay:-13.62s;"></div><div class="sf sf1" style="top:-2.23em; left:57.95vw; animation-delay:-16.86s;"></div><div class="sf sf1" style="top:-2.63em; left:47.65vw; animation-delay:-10.84s;"></div><div class="sf sf3" style="top:-4.48em; left:59.49vw; animation-delay:-13.93s;"></div><div class="sf sf1" style="top:-2.09em; left:21.53vw; animation-delay:-16.33s;"></div><div class="sf sf1" style="top:-2.47em; left:11.26vw; animation-delay:-18.03s;"></div><div class="sf sf1" style="top:-2.64em; left:68.07vw; animation-delay:-12.76s;"></div><div class="sf sf1" style="top:-2.26em; left:94.95vw; animation-delay:-18.97s;"></div><div class="sf sf1" style="top:-2.18em; left:75.27vw; animation-delay:-3.01s;"></div><div class="sf sf1" style="top:-2.74em; left:44.07vw; animation-delay:-13.00s;"></div><div class="sf sf2" style="top:-3.22em; left:74.45vw; animation-delay:-5.72s;"></div><div class="sf sf2" style="top:-3.23em; left:39.79vw; animation-delay:-16.96s;"></div><div class="sf sf2" style="top:-3.52em; left:14.80vw; animation-delay:-15.07s;"></div><div class="sf sf3" style="top:-4.31em; left:90.73vw; animation-delay:-8.40s;"></div><div class="sf sf3" style="top:-4.31em; left:8.27vw; animation-delay:-0.82s;"></div><div class="sf sf2" style="top:-3.25em; left:76.71vw; animation-delay:-12.98s;"></div><div class="sf sf1" style="top:-2.34em; left:86.28vw; animation-delay:-16.62s;"></div><div class="sf sf2" style="top:-3.47em; left:38.05vw; animation-delay:-17.50s;"></div><div class="sf sf0" style="top:-1.69em; left:3.17vw; animation-delay:-11.90s;"></div><div class="sf sf3" style="top:-4.40em; left:11.70vw; animation-delay:-10.15s;"></div><div class="sf sf2" style="top:-3.89em; left:61.42vw; animation-delay:-6.10s;"></div><div class="sf sf0" style="top:-1.91em; left:89.30vw; animation-delay:-17.46s;"></div><div class="sf sf1" style="top:-2.50em; left:89.36vw; animation-delay:-2.47s;"></div><div class="sf sf2" style="top:-3.95em; left:28.93vw; animation-delay:-2.05s;"></div><div class="sf sf1" style="top:-2.96em; left:14.34vw; animation-delay:-13.33s;"></div><div class="sf sf2" style="top:-3.66em; left:58.63vw; animation-delay:-4.62s;"></div><div class="sf sf0" style="top:-1.43em; left:92.23vw; animation-delay:-18.45s;"></div><div class="sf sf3" style="top:-4.59em; left:13.31vw; animation-delay:-19.13s;"></div><div class="sf sf2" style="top:-3.81em; left:18.52vw; animation-delay:-4.08s;"></div><div class="sf sf0" style="top:-1.76em; left:35.27vw; animation-delay:-1.03s;"></div><div class="sf sf3" style="top:-4.97em; left:56.54vw; animation-delay:-11.25s;"></div><div class="sf sf0" style="top:-1.35em; left:34.52vw; animation-delay:-4.89s;"></div><div class="sf sf1" style="top:-2.31em; left:9.56vw; animation-delay:-18.98s;"></div><div class="sf sf1" style="top:-2.12em; left:35.41vw; animation-delay:-10.32s;"></div><div class="sf sf1" style="top:-2.16em; left:31.38vw; animation-delay:-0.51s;"></div><div class="sf sf1" style="top:-2.86em; left:49.69vw; animation-delay:-2.32s;"></div><div class="sf sf3" style="top:-4.69em; left:38.24vw; animation-delay:-18.77s;"></div><div class="sf sf1" style="top:-2.38em; left:83.42vw; animation-delay:-6.29s;"></div><div class="sf sf0" style="top:-1.87em; left:69.72vw; animation-delay:-11.14s;"></div><div class="sf sf0" style="top:-1.87em; left:40.84vw; animation-delay:-16.57s;"></div><div class="sf sf1" style="top:-2.90em; left:22.22vw; animation-delay:-12.92s;"></div><div class="sf sf1" style="top:-2.83em; left:3.01vw; animation-delay:-2.22s;"></div><div class="sf sf2" style="top:-3.41em; left:85.15vw; animation-delay:-3.95s;"></div><div class="sf sf2" style="top:-3.02em; left:21.92vw; animation-delay:-4.29s;"></div><div class="sf sf0" style="top:-1.95em; left:28.28vw; animation-delay:-13.43s;"></div><div class="sf sf1" style="top:-2.43em; left:27.32vw; animation-delay:-14.27s;"></div><div class="sf sf1" style="top:-2.06em; left:87.40vw; animation-delay:-4.39s;"></div><div class="sf sf0" style="top:-1.39em; left:39.04vw; animation-delay:-5.63s;"></div><div class="sf sf1" style="top:-2.45em; left:50.99vw; animation-delay:-0.89s;"></div><div class="sf sf3" style="top:-4.76em; left:36.03vw; animation-delay:-17.08s;"></div><div class="sf sf1" style="top:-2.85em; left:11.47vw; animation-delay:-18.91s;"></div><div class="sf sf0" style="top:-1.35em; left:26.11vw; animation-delay:-19.25s;"></div><div class="sf sf2" style="top:-3.11em; left:82.17vw; animation-delay:-14.68s;"></div><div class="sf sf0" style="top:-1.30em; left:1.14vw; animation-delay:-14.82s;"></div><div class="sf sf3" style="top:-4.53em; left:89.54vw; animation-delay:-13.23s;"></div><div class="sf sf3" style="top:-4.71em; left:67.13vw; animation-delay:-6.39s;"></div><div class="sf sf1" style="top:-2.22em; left:54.57vw; animation-delay:-4.24s;"></div><div class="sf sf0" style="top:-1.38em; left:66.92vw; animation-delay:-15.85s;"></div><div class="sf sf0" style="top:-1.86em; left:78.14vw; animation-delay:-12.17s;"></div><div class="sf sf1" style="top:-2.12em; left:24.83vw; animation-delay:-14.52s;"></div><div class="sf sf0" style="top:-1.23em; left:26.63vw; animation-delay:-3.55s;"></div><div class="sf sf3" style="top:-4.73em; left:43.15vw; animation-delay:-4.26s;"></div><div class="sf sf3" style="top:-4.30em; left:46.97vw; animation-delay:-5.36s;"></div><div class="sf sf1" style="top:-2.29em; left:84.25vw; animation-delay:-16.24s;"></div><div class="sf sf1" style="top:-2.83em; left:49.19vw; animation-delay:-15.43s;"></div><div class="sf sf3" style="top:-4.42em; left:14.64vw; animation-delay:-6.37s;"></div><div class="sf sf2" style="top:-3.95em; left:44.60vw; animation-delay:-8.29s;"></div><div class="sf sf2" style="top:-3.49em; left:78.63vw; animation-delay:-4.23s;"></div><div class="sf sf2" style="top:-3.35em; left:33.63vw; animation-delay:-17.99s;"></div><div class="sf sf3" style="top:-4.79em; left:88.74vw; animation-delay:-15.58s;"></div><div class="sf sf3" style="top:-4.36em; left:64.85vw; animation-delay:-13.29s;"></div><div class="sf sf1" style="top:-2.41em; left:48.66vw; animation-delay:-8.00s;"></div><div class="sf sf0" style="top:-1.30em; left:59.62vw; animation-delay:-9.91s;"></div><div class="sf sf0" style="top:-1.35em; left:81.29vw; animation-delay:-3.56s;"></div><div class="sf sf3" style="top:-4.35em; left:51.49vw; animation-delay:-9.64s;"></div><div class="sf sf2" style="top:-3.23em; left:44.93vw; animation-delay:-2.92s;"></div><div class="sf sf1" style="top:-2.29em; left:64.66vw; animation-delay:-16.62s;"></div><div class="sf sf0" style="top:-1.99em; left:60.16vw; animation-delay:-11.19s;"></div><div class="sf sf2" style="top:-3.19em; left:82.71vw; animation-delay:-17.54s;"></div><div class="sf sf2" style="top:-3.59em; left:57.05vw; animation-delay:-7.48s;"></div><div class="sf sf3" style="top:-4.78em; left:66.00vw; animation-delay:-4.32s;"></div><div class="sf sf3" style="top:-4.03em; left:29.41vw; animation-delay:-17.24s;"></div><div class="sf sf3" style="top:-4.55em; left:45.45vw; animation-delay:-5.21s;"></div><div class="sf sf0" style="top:-1.80em; left:26.99vw; animation-delay:-9.34s;"></div><div class="sf sf3" style="top:-4.36em; left:94.59vw; animation-delay:-13.80s;"></div><div class="sf sf3" style="top:-4.70em; left:5.69vw; animation-delay:-8.26s;"></div><div class="sf sf2" style="top:-3.29em; left:33.46vw; animation-delay:-3.62s;"></div><div class="sf sf3" style="top:-4.46em; left:22.44vw; animation-delay:-5.95s;"></div><div class="sf sf2" style="top:-3.42em; left:89.19vw; animation-delay:-10.98s;"></div>
+</main>
+
+<!-- ga -->
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-69522494-1', 'auto');
+ga('set', 'anonymizeIp', true);
+ga('send', 'pageview');
+</script>
+<!-- /ga -->
+</body>
+</html>
